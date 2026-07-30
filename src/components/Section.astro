@@ -1,0 +1,18 @@
+---
+interface Props {
+  id?: string;
+  ix?: string;          // etiqueta para el índice; "skip" o vacío = fuera del índice
+  theme?: "light" | "dark";
+  class?: string;
+}
+const { id, ix, theme = "light", class: cls = "" } = Astro.props;
+---
+<section
+  id={id}
+  data-ix={ix ?? "skip"}
+  class:list={["section", theme === "dark" && "theme-dark", cls]}
+>
+  <div class="wrap">
+    <slot />
+  </div>
+</section>

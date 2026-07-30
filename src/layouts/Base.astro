@@ -1,0 +1,605 @@
+---
+import "@/styles/global.css";
+import Gate from "@/components/Gate.astro";
+import Intro from "@/components/Intro.astro";
+import Nav from "@/components/Nav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  brand?: string;
+  introSub?: string;
+}
+const {
+  title = "Messer — Residential Experience",
+  description = "Diseño y operación de la experiencia residencial premium.",
+  brand = "MESSER",
+  introSub = "Residential Experience",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/PPEditorialOld-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Gate />
+    <div id="progress" aria-hidden="true"></div>
+    <Intro brand={brand} sub={introSub} />
+    <Nav />
+    <a href="mailto:living@messerbranding.com" class="talk-btn">Hablemos</a>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <script>
+      // ============ Motor de interacción (estilo burocratik) ============
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // -- Barra de progreso de scroll --
+      const progress = document.getElementById("progress");
+      const onScroll = () => {
+        const h = document.documentElement;
+        const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+        if (progress) progress.style.transform = `scaleX(${p})`;
+      };
+      document.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // -- Título cinético: envuelve palabras (basado en nodos, preserva <em>) --
+      const wrapWord = (content: Node): HTMLElement => {
+        const word = document.createElement("span");
+        word.className = "word";
+        const inner = document.createElement("span");
+        inner.appendChild(content);
+        word.appendChild(inner);
+        return word;
+      };
+      // Todos los titulares entran palabra a palabra (h-lead, h-mid y [data-split])
+      document
+        .querySelectorAll<HTMLElement>(".h-lead, .h-mid, [data-split]")
+        .forEach((el) => {
+          if (el.classList.contains("kinetic")) return; // evita reprocesar
+          const frag = document.createDocumentFragment();
+          Array.from(el.childNodes).forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              (node.textContent || "").split(/(\s+)/).forEach((tok) => {
+                if (tok === "") return;
+                if (tok.trim() === "") frag.appendChild(document.createTextNode(tok));
+                else frag.appendChild(wrapWord(document.createTextNode(tok)));
+              });
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+              const tag = (node as HTMLElement).tagName;
+              if (tag === "BR") frag.appendChild(document.createElement("br"));
+              // <em> u otros: se animan como una sola palabra, preservando el nodo
+              else frag.appendChild(wrapWord(node.cloneNode(true)));
+            }
+          });
+          el.innerHTML = "";
+          el.appendChild(frag);
+          el.classList.add("kinetic");
+          el.classList.remove("rv"); // el efecto palabra por palabra sustituye al fade
+          el.querySelectorAll<HTMLElement>(".word > span").forEach((s, i) => {
+            s.style.transitionDelay = `${i * 0.04}s`;
+          });
+        });
+
+      // -- Reveals + estados .in --
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      );
+      document
+        .querySelectorAll(".rv, .kinetic, .imgframe, [data-draw], .section, .overlay-band, .cifras-band")
+        .forEach((el) => io.observe(el));
+
+      // -- Cifras: conteo dinámico de 0 al valor final al entrar en viewport --
+      const countEls = [...document.querySelectorAll<HTMLElement>("[data-count]")];
+      if (countEls.length) {
+        const runCount = (el: HTMLElement) => {
+          const target = parseInt(el.dataset.count || "0", 10);
+          const suffix = el.dataset.suffix || "";
+          if (reduce) { el.textContent = target + suffix; return; }
+          const dur = 1300;
+          const start = performance.now();
+          const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / dur);
+            const val = Math.round(target * ease(p));
+            el.textContent = val + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        const countIo = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                runCount(e.target as HTMLElement);
+                countIo.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        countEls.forEach((el) => countIo.observe(el));
+        // replay del conteo al hacer hover sobre cada cifra (su celda .stat)
+        if (!reduce) {
+          countEls.forEach((el) => {
+            const zone = el.closest(".stat") || el;
+            let busy = false;
+            zone.addEventListener("mouseenter", () => {
+              if (busy) return;
+              busy = true;
+              runCount(el);
+              window.setTimeout(() => { busy = false; }, 1350);
+            });
+          });
+        }
+      }
+
+      // -- Plataforma: pantalla bloqueada full-screen que conduce el scroll interno del embed --
+      const platPin = document.getElementById("platPin");
+      const platEmbed = document.getElementById("platEmbed") as HTMLIFrameElement | null;
+      if (platPin && platEmbed) {
+        let innerMax = 0;
+        const injectAuto = () => {
+          try {
+            const doc = platEmbed.contentDocument;
+            if (doc && doc.head && !doc.getElementById("__platDrv")) {
+              const st = doc.createElement("style");
+              st.id = "__platDrv";
+              st.textContent = "html{scroll-behavior:auto !important;}";
+              doc.head.appendChild(st);
+            }
+          } catch (e) {}
+        };
+        const measure = () => {
+          try {
+            const de = platEmbed.contentDocument?.documentElement;
+            if (!de) return;
+            innerMax = Math.max(0, de.scrollHeight - de.clientHeight);
+            if (innerMax > 0) platPin.style.height = window.innerHeight + innerMax + "px";
+          } catch (e) {}
+        };
+        const drive = () => {
+          if (!innerMax) { measure(); if (!innerMax) return; }
+          const total = platPin.offsetHeight - window.innerHeight;
+          const scrolled = Math.min(Math.max(-platPin.getBoundingClientRect().top, 0), total);
+          const p = total > 0 ? scrolled / total : 0;
+          try { platEmbed.contentWindow?.scrollTo(0, p * innerMax); } catch (e) {}
+        };
+        const init = () => { injectAuto(); measure(); drive(); };
+        platEmbed.addEventListener("load", () => { init(); window.setTimeout(init, 400); });
+        document.addEventListener("scroll", drive, { passive: true });
+        window.addEventListener("resize", () => { measure(); drive(); });
+      }
+
+      // -- Llave en mano: scrub de la llave hacia la mano --
+      const keyGroup = document.getElementById("keyGroup");
+      const keyStage = document.getElementById("keyStage");
+      if (keyGroup && keyStage && !reduce) {
+        const scrub = () => {
+          const r = keyStage.getBoundingClientRect();
+          const vh = window.innerHeight;
+          // progreso 0→1 mientras la escena cruza el viewport
+          const t = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+          const startX = -260, endX = 400, startY = 40, endY = 300;
+          const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const x = startX + (endX - startX) * e;
+          const y = startY + (endY - startY) * e;
+          const rot = -18 + 18 * e;
+          keyGroup.setAttribute("transform", `translate(${x} ${y}) rotate(${rot})`);
+        };
+        document.addEventListener("scroll", scrub, { passive: true });
+        scrub();
+      }
+
+      // -- Portada: reveal por scroll (idea → realidad), clip-path scrubbeado --
+      const heroScroll = document.getElementById("hero-scroll");
+      const heroEl = document.getElementById("hero");
+      const heroReveal = document.getElementById("heroReveal");
+      if (heroScroll && heroReveal && heroEl) {
+        const heroVideo = document.getElementById("heroVideo") as HTMLVideoElement | null;
+
+        // -- Peek: linterna circular que revela "la realidad" por donde pasa el ratón --
+        const heroPeek = document.getElementById("heroPeek");
+        if (heroPeek && !reduce && window.matchMedia("(pointer: fine)").matches) {
+          const pv = heroPeek.querySelector("video") as HTMLVideoElement | null;
+          if (pv) {
+            const primePeek = () => { try { pv.currentTime = 0.001; } catch (e) {} };
+            if (pv.readyState >= 1) primePeek();
+            else pv.addEventListener("loadedmetadata", primePeek, { once: true });
+          }
+          let tx = 0, ty = 0, px = 0, py = 0;   // posición objetivo / suavizada
+          let vx = 0, vy = 0;                    // velocidad del muelle (rebote líquido)
+          let tr = 0, pr = 0;                    // radio objetivo / suavizado
+          let lastMove = 0, raf = 0, started = false;
+          const IDLE_MS = 1100, BASE_R = 110, MAX_R = 190;
+          const SPRING = 0.06, DAMP = 0.82;      // muelle sub-amortiguado: leve overshoot gelatinoso
+          const hist: Array<[number, number]> = []; // recorrido suavizado → estela
+          const scrollP = () => parseFloat(heroEl.style.getPropertyValue("--p") || "0");
+          const setMask = (m: string) => {
+            (heroPeek.style as any).webkitMaskImage = m;
+            heroPeek.style.maskImage = m;
+          };
+          const tick = () => {
+            raf = 0;
+            if (performance.now() - lastMove > IDLE_MS || scrollP() > 0.03) tr = 0;
+            // posición con física de muelle: persigue, rebasa un pelín y asienta
+            vx = (vx + (tx - px) * SPRING) * DAMP;
+            vy = (vy + (ty - py) * SPRING) * DAMP;
+            px += vx;
+            py += vy;
+            pr += (tr - pr) * (tr > pr ? 0.22 : 0.09); // abre rápido, se cierra suave
+            hist.push([px, py]);
+            if (hist.length > 24) hist.shift();
+            const t = performance.now() / 1000;
+            const R = Math.max(0, pr);
+            // ondulación orgánica: dos senos desfasados hacen "respirar" el borde
+            const wob = 1 + 0.05 * Math.sin(t * 2.3) + 0.03 * Math.sin(t * 4.1 + 1.7);
+            // squash & stretch: la gota se estira en la dirección del movimiento
+            const rx = R * wob * (1 + Math.min(Math.abs(vx) * 0.014, 0.42));
+            const ry = R * wob * (1 + Math.min(Math.abs(vy) * 0.014, 0.42));
+            let m = `radial-gradient(ellipse ${rx.toFixed(1)}px ${ry.toFixed(1)}px at ${px.toFixed(1)}px ${py.toFixed(1)}px, #000 0%, #000 52%, transparent 100%)`;
+            // estela densa y ondulante: ecos muy juntos que se funden en un reguero líquido
+            for (let i = 1; i <= 7; i++) {
+              const pt = hist[hist.length - 1 - i * 2];
+              if (!pt) break;
+              const f = 1 - i * 0.12; // 0.88 · 0.76 · … · 0.16
+              const ww = 1 + 0.07 * Math.sin(t * 3.1 + i * 0.9); // cada eco ondula con fase propia
+              const rr = R * f * 0.85 * ww;
+              const a = (0.55 * f).toFixed(2);
+              m += `, radial-gradient(circle ${rr.toFixed(1)}px at ${pt[0].toFixed(1)}px ${pt[1].toFixed(1)}px, rgba(0,0,0,${a}) 0%, rgba(0,0,0,${a}) 45%, transparent 100%)`;
+            }
+            setMask(m);
+            if (pr > 0.5 || tr > 0) raf = requestAnimationFrame(tick);
+          };
+          const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+          heroEl.addEventListener("mousemove", (ev: MouseEvent) => {
+            if (scrollP() > 0.03) { tr = 0; wake(); return; } // solo en "De una idea"
+            const rect = heroEl.getBoundingClientRect();
+            const nx = ev.clientX - rect.left, ny = ev.clientY - rect.top;
+            const speed = Math.hypot(nx - tx, ny - ty);
+            tx = nx; ty = ny;
+            if (!started) { px = nx; py = ny; vx = 0; vy = 0; started = true; } // sin viaje desde (0,0)
+            tr = Math.min(BASE_R + speed * 2, MAX_R); // crece con la velocidad del gesto
+            lastMove = performance.now();
+            wake();
+          });
+          heroEl.addEventListener("mouseleave", () => { tr = 0; started = false; wake(); });
+        }
+        // Vídeo scrubbeado: el scroll conduce el currentTime (las plantas se mecen)
+        let heroDur = 0;
+        let heroReady = false; // se queda congelado en el 1er frame hasta cargar del todo
+        if (heroVideo) {
+          const prime = () => {
+            heroDur = heroVideo.duration || 0;
+            // "kick" play/pause para habilitar el render de frames al hacer seek
+            const pr = heroVideo.play();
+            if (pr && pr.then) pr.then(() => { heroVideo.pause(); heroVideo.currentTime = 0; }).catch(() => {});
+            else { try { heroVideo.pause(); heroVideo.currentTime = 0; } catch (e) {} }
+            checkReady();
+          };
+          // ¿el vídeo está bufferizado por completo?
+          const fullyBuffered = () => {
+            try {
+              const b = heroVideo.buffered;
+              if (!heroDur || b.length === 0) return false;
+              return b.start(0) <= 0.1 && b.end(b.length - 1) >= heroDur - 0.25;
+            } catch (e) { return false; }
+          };
+          const checkReady = () => {
+            if (heroReady) return;
+            if (fullyBuffered()) {
+              heroReady = true;
+              heroEl.classList.add("hero-video-ready");
+              // resincroniza el vídeo con la posición de scroll actual
+              document.dispatchEvent(new Event("scroll"));
+            }
+          };
+          heroVideo.addEventListener("progress", checkReady);
+          heroVideo.addEventListener("canplaythrough", checkReady);
+          heroVideo.addEventListener("loadeddata", checkReady);
+          // Salvaguarda: si el buffer no reporta completo pero hay datos suficientes
+          window.setTimeout(() => {
+            if (!heroReady && heroVideo.readyState >= 3) {
+              heroReady = true;
+              heroEl.classList.add("hero-video-ready");
+              document.dispatchEvent(new Event("scroll"));
+            }
+          }, 12000);
+          if (heroVideo.readyState >= 1) prime();
+          else heroVideo.addEventListener("loadedmetadata", prime, { once: true });
+        }
+        if (reduce) {
+          heroReveal.style.clipPath = "inset(0 0 0 0)";
+          heroEl.style.setProperty("--p", "1");
+        } else {
+          const REVEAL_END = 0.5; // el vídeo se revela en la 1ª mitad; luego se mantiene + zoom
+          // Scrub fluido: guard de "seeking" + rAF → siempre busca el último target, sin encolar seeks
+          let heroTargetT = 0;
+          let heroSeekRaf = 0;
+          const applyHeroSeek = () => {
+            heroSeekRaf = 0;
+            if (!heroVideo || !heroReady || !heroDur) return;
+            if (heroVideo.seeking) { heroSeekRaf = requestAnimationFrame(applyHeroSeek); return; }
+            if (Math.abs(heroVideo.currentTime - heroTargetT) > 0.008) {
+              try { heroVideo.currentTime = heroTargetT; } catch (e) {}
+            }
+          };
+          const runHero = () => {
+            const total = heroScroll.offsetHeight - window.innerHeight;
+            const scrolled = Math.min(Math.max(-heroScroll.getBoundingClientRect().top, 0), total);
+            const p = total > 0 ? scrolled / total : 0;
+            // Fase 1: el vídeo (1er frame fijo) sube desde abajo mientras se va la ilustración
+            const reveal = Math.min(1, p / REVEAL_END);
+            heroEl.style.setProperty("--p", String(reveal));
+            heroReveal.style.clipPath = `inset(${(1 - reveal) * 100}% 0% 0% 0%)`;
+            // Fase 2: SOLO cuando la ilustración "idea" ya se fue, el vídeo se activa (scrub + zoom)
+            const scrubP = Math.max(0, (p - REVEAL_END) / (1 - REVEAL_END));
+            if (heroVideo) heroVideo.style.transform = `scale(${1 + scrubP * 0.08})`;
+            // Congelado en el 1er frame durante el reveal (y hasta cargar); scrub tras el reveal
+            if (heroVideo && heroDur) {
+              heroTargetT = heroReady ? scrubP * heroDur : 0;
+              if (!heroSeekRaf) heroSeekRaf = requestAnimationFrame(applyHeroSeek);
+            }
+          };
+          document.addEventListener("scroll", runHero, { passive: true });
+          window.addEventListener("resize", runHero);
+          runHero();
+        }
+      }
+
+      // -- Timeline (El planteamiento): fijado a pantalla, activa por scroll --
+      const planScroll = document.getElementById("s-problema");
+      const planTl = document.getElementById("planTimeline");
+      if (planScroll && planTl) {
+        const nodes = [...planTl.querySelectorAll<HTMLElement>(".plan-node")];
+        const panels = [...planTl.querySelectorAll<HTMLElement>(".plan-panel")];
+        let current = -1;
+        const setPlan = (i: number) => {
+          if (i === current) return;
+          current = i;
+          planTl.style.setProperty("--active", String(i));
+          nodes.forEach((n, j) => n.classList.toggle("is-active", j === i));
+          panels.forEach((p, j) => p.classList.toggle("is-active", j === i));
+        };
+        nodes.forEach((n, i) => n.addEventListener("click", () => setPlan(i)));
+        const runPlan = () => {
+          const total = planScroll.offsetHeight - window.innerHeight;
+          const scrolled = Math.min(Math.max(-planScroll.getBoundingClientRect().top, 0), total);
+          const p = total > 0 ? scrolled / total : 0;
+          setPlan(Math.min(nodes.length - 1, Math.floor(p * nodes.length)));
+        };
+        document.addEventListener("scroll", runPlan, { passive: true });
+        window.addEventListener("resize", runPlan);
+        runPlan();
+      }
+
+      // -- Infografía de tres ejes (Propuesta de valor): enlace hover lista ↔ diagrama --
+      const axesEl = document.getElementById("axesDiagram");
+      if (axesEl) {
+        const items = [...axesEl.querySelectorAll<HTMLElement>(".axis-item")];
+        const nodes = [...axesEl.querySelectorAll<HTMLElement>(".node")];
+        const spokes = [...axesEl.querySelectorAll<HTMLElement>(".spoke")];
+        const setHot = (i: number, on: boolean) => {
+          items[i]?.classList.toggle("hot", on);
+          nodes[i]?.classList.toggle("hot", on);
+          spokes[i]?.classList.toggle("hot", on);
+        };
+        const bind = (el: HTMLElement | undefined, i: number) => {
+          el?.addEventListener("pointerenter", () => setHot(i, true));
+          el?.addEventListener("pointerleave", () => setHot(i, false));
+        };
+        items.forEach((el, i) => bind(el, i));
+        nodes.forEach((el, i) => bind(el, i));
+      }
+
+      // -- Residential Manager: la infografía se construye servicio a servicio con el scroll --
+      const rmScroll = document.getElementById("s-rm");
+      const rmSvcs = [...document.querySelectorAll<HTMLElement>("#rmDiagram .rm-svc")];
+      if (rmScroll && rmSvcs.length) {
+        const runRm = () => {
+          const vh = window.innerHeight;
+          if (!vh) return;
+          const total = rmScroll.offsetHeight - vh;
+          const scrolled = Math.min(Math.max(-rmScroll.getBoundingClientRect().top, 0), total);
+          const p = total > 0 ? scrolled / total : 0;
+          const count = Math.min(rmSvcs.length, Math.floor(p * (rmSvcs.length + 1)));
+          rmSvcs.forEach((g, i) => g.classList.toggle("on", i < count));
+        };
+        document.addEventListener("scroll", runRm, { passive: true });
+        window.addEventListener("resize", runRm);
+        runRm();
+      }
+
+      // -- Amenities: el titular aparece sobre el vídeo con el scroll --
+      const amenScroll = document.getElementById("s-amen-video");
+      const amenSticky = document.getElementById("amenSticky");
+      if (amenScroll && amenSticky) {
+        const amenVid = amenSticky.querySelector<HTMLVideoElement>("video");
+        // fuerza el buffering para poder desplazar el fotograma con el scroll
+        if (amenVid && !reduce) {
+          amenVid.muted = true;
+          amenVid.play().then(() => amenVid.pause()).catch(() => {});
+        }
+        const runAmen = () => {
+          const r = amenScroll.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (!vh) return;
+          const total = amenScroll.offsetHeight - vh;
+          const scrolled = Math.min(Math.max(-r.top, 0), total);
+          const ap = total > 0 ? scrolled / total : 0;
+          amenSticky.style.setProperty("--ap", String(ap));
+          // el vídeo se sincroniza directamente con el scroll (scrub del fotograma)
+          if (amenVid && !reduce && amenVid.readyState >= 2 && amenVid.duration) {
+            try { amenVid.currentTime = ap * amenVid.duration; } catch (e) {}
+          }
+        };
+        amenVid?.addEventListener("canplay", runAmen, { once: true });
+        document.addEventListener("scroll", runAmen, { passive: true });
+        window.addEventListener("resize", runAmen);
+        runAmen();
+      }
+
+      // -- Timeline vertical (operación paso a paso): línea de progreso --
+      const vtl = document.getElementById("vtl");
+      if (vtl) {
+        const vtlItems = [...vtl.querySelectorAll<HTMLElement>(".vtl-item")];
+        const first = vtlItems[0];
+        const last = vtlItems[vtlItems.length - 1];
+        const dotCenter = (it: HTMLElement) => (parseFloat(getComputedStyle(it).paddingTop) || 0) + 9.5;
+        const runVtl = () => {
+          const r = vtl.getBoundingClientRect();
+          const line = window.innerHeight * 0.6;
+          // la línea (y su progreso) va del dot del 1er punto al del último (03)
+          const fTop = first.offsetTop + dotCenter(first);
+          const lTop = last.offsetTop + dotCenter(last);
+          vtl.style.setProperty("--vtl-top", fTop + "px");
+          vtl.style.setProperty("--vtl-h", (lTop - fTop) + "px");
+          const fY = r.top + fTop, lY = r.top + lTop;
+          const vp = Math.min(1, Math.max(0, (line - fY) / (lY - fY || 1)));
+          vtl.style.setProperty("--vp", String(vp));
+          // ilumina cada punto cuando la línea de progreso alcanza su marcador
+          vtlItems.forEach((it) => {
+            const pt = parseFloat(getComputedStyle(it).paddingTop) || 0;
+            const dotY = it.getBoundingClientRect().top + pt + 3;
+            it.classList.toggle("lit", dotY <= line);
+          });
+        };
+        document.addEventListener("scroll", runVtl, { passive: true });
+        window.addEventListener("resize", runVtl);
+        runVtl();
+      }
+
+      // -- La diferencia: bloque negro que pasa fila a fila con el scroll --
+      const diffScroll = document.getElementById("s-comparativa");
+      const cmpRows = [...document.querySelectorAll<HTMLElement>(".compare .row.cmp")];
+      if (diffScroll && cmpRows.length) {
+        const n = cmpRows.length;
+        const runCmp = () => {
+          const vh = window.innerHeight;
+          if (!vh) return;
+          const total = diffScroll.offsetHeight - vh;
+          const scrolled = Math.min(Math.max(-diffScroll.getBoundingClientRect().top, 0), total);
+          const p = total > 0 ? scrolled / total : 0;
+          // cada punto ocupa un tramo del scroll fijado; se recorren todos antes de continuar
+          const idx = Math.min(n - 1, Math.floor(p * (n + 0.35)));
+          cmpRows.forEach((row, i) => {
+            row.classList.toggle("done", i < idx);
+            row.classList.toggle("active", i === idx);
+          });
+        };
+        document.addEventListener("scroll", runCmp, { passive: true });
+        window.addEventListener("resize", runCmp);
+        runCmp();
+      }
+
+      // -- Filosofía de precios: el texto se disuelve y revela el vídeo con el scroll --
+      // -- Parallax: imágenes de fondo veladas (amplio) + imágenes del catálogo (sutil) --
+      const parTargets: Array<{ wrap: HTMLElement; bg: HTMLElement; amp: number }> = [];
+      document.querySelectorAll<HTMLElement>(".overlay-band, .cifras-band").forEach((el) => {
+        const bg = el.querySelector<HTMLElement>(".overlay-band__bg, .cifras-band__bg");
+        if (bg) parTargets.push({ wrap: el, bg, amp: 60 });
+      });
+      document.querySelectorAll<HTMLElement>("#s-catalogo .imgframe").forEach((el) => {
+        const bg = el.querySelector<HTMLElement>("img");
+        if (bg) parTargets.push({ wrap: el, bg, amp: 24 });
+      });
+      if (parTargets.length && !reduce) {
+        let parRaf = 0;
+        const runPar = () => {
+          parRaf = 0;
+          const vh = window.innerHeight;
+          parTargets.forEach(({ wrap, bg, amp }) => {
+            const r = wrap.getBoundingClientRect();
+            if (r.bottom < -120 || r.top > vh + 120) return;
+            // -1 (debajo) → +1 (arriba); 0 cuando su centro está en el centro del viewport
+            const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+            bg.style.setProperty("--par", (p * amp).toFixed(1) + "px");
+          });
+        };
+        const onPar = () => { if (!parRaf) parRaf = requestAnimationFrame(runPar); };
+        document.addEventListener("scroll", onPar, { passive: true });
+        window.addEventListener("resize", onPar);
+        runPar();
+      }
+
+      // -- Próximos pasos: roadmap interactivo (barra ↔ tarjetas sincronizadas) --
+      const roadmap = document.getElementById("roadmap");
+      if (roadmap) {
+        const rSegs = [...roadmap.querySelectorAll<HTMLElement>(".roadmap__seg")];
+        const rCards = [...roadmap.querySelectorAll<HTMLElement>(".rcard")];
+        const setPhase = (i: number) => {
+          rSegs.forEach((s, j) => s.classList.toggle("is-active", j === i));
+          rCards.forEach((c, j) => c.classList.toggle("is-active", j === i));
+        };
+        rSegs.forEach((s, i) => {
+          s.addEventListener("mouseenter", () => setPhase(i));
+          s.addEventListener("focus", () => setPhase(i));
+          s.addEventListener("click", () => setPhase(i));
+        });
+        rCards.forEach((c, i) => c.addEventListener("mouseenter", () => setPhase(i)));
+      }
+
+      const priceScroll = document.getElementById("s-precios");
+      const priceSticky = document.getElementById("priceSticky");
+      if (priceScroll && priceSticky) {
+        const pvid = document.getElementById("priceVideo") as HTMLVideoElement | null;
+        // vídeo scrubbeado con el scroll (empieza en el 1er frame; el texto aparece al final)
+        let pDur = 0, pReady = false;
+        if (pvid) {
+          const prime = () => {
+            pDur = pvid.duration || 0;
+            const pr = pvid.play();
+            if (pr && pr.then) pr.then(() => { pvid.pause(); pvid.currentTime = 0; }).catch(() => {});
+            else { try { pvid.pause(); pvid.currentTime = 0; } catch (e) {} }
+          };
+          const buffered = () => { try { const b = pvid.buffered; return pDur && b.length && b.start(0) <= 0.1 && b.end(b.length - 1) >= pDur - 0.25; } catch (e) { return false; } };
+          const check = () => { if (!pReady && buffered()) { pReady = true; document.dispatchEvent(new Event("scroll")); } };
+          pvid.addEventListener("progress", check);
+          pvid.addEventListener("canplaythrough", check);
+          pvid.addEventListener("loadeddata", check);
+          window.setTimeout(() => { if (!pReady && pvid.readyState >= 3) { pReady = true; document.dispatchEvent(new Event("scroll")); } }, 12000);
+          if (pvid.readyState >= 1) prime(); else pvid.addEventListener("loadedmetadata", prime, { once: true });
+        }
+        let pTarget = 0, pRaf = 0;
+        const applyPseek = () => {
+          pRaf = 0;
+          if (!pvid || !pReady || !pDur) return;
+          if (pvid.seeking) { pRaf = requestAnimationFrame(applyPseek); return; }
+          if (Math.abs(pvid.currentTime - pTarget) > 0.008) { try { pvid.currentTime = pTarget; } catch (e) {} }
+        };
+        const runPrice = () => {
+          const total = priceScroll.offsetHeight - window.innerHeight;
+          const scrolled = Math.min(Math.max(-priceScroll.getBoundingClientRect().top, 0), total);
+          const pp = total > 0 ? scrolled / total : 0;
+          priceSticky.style.setProperty("--pp", String(pp));
+          if (pvid && pDur) {
+            pTarget = (pReady ? pp : 0) * pDur;
+            if (!pRaf) pRaf = requestAnimationFrame(applyPseek);
+          }
+        };
+        document.addEventListener("scroll", runPrice, { passive: true });
+        window.addEventListener("resize", runPrice);
+        runPrice();
+      }
+
+    </script>
+  </body>
+</html>

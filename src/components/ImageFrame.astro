@@ -1,0 +1,20 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  ratio?: string;       // p.ej. "4/3", "16/9", "3/4"
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, caption, ratio = "4/3", class: cls = "", eager = false } = Astro.props;
+---
+<figure class:list={["imgframe", "rv", cls]} style={`aspect-ratio:${ratio}`}>
+  <img
+    src={src}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+  {caption && <figcaption class="cap">{caption}</figcaption>}
+</figure>

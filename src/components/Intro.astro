@@ -1,0 +1,56 @@
+---
+// Intro: barrido de bloques blancos que revela la ilustración "De una idea"
+---
+<div id="intro" aria-hidden="true">
+  <div class="intro-blocks" id="introBlocks"></div>
+</div>
+
+<style>
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  #intro.done { display: none; }
+  .intro-blocks {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+  .intro-blocks i {
+    flex: 1 1 0;
+    background: var(--color-ink);
+    transform: scaleY(1);
+    transform-origin: top;
+    animation: blockOut 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.06s);
+  }
+  .intro-blocks i:nth-child(even) { transform-origin: bottom; }
+  @keyframes blockOut {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-blocks i { animation: none; transform: scaleY(0); }
+  }
+</style>
+
+<script>
+  const intro = document.getElementById("intro");
+  const wrap = document.getElementById("introBlocks");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = 11;
+  for (let i = 0; i < N; i++) {
+    const b = document.createElement("i");
+    b.style.setProperty("--i", String(i));
+    wrap?.appendChild(b);
+  }
+  document.body.style.overflow = "hidden";
+  const done = () => {
+    intro?.classList.add("done");
+    document.documentElement.classList.add("intro-done");
+    document.body.style.overflow = "";
+  };
+  window.setTimeout(done, reduce ? 150 : 2100);
+</script>

@@ -1,0 +1,140 @@
+---
+import "@/styles/global.css";
+import Gate from "@/components/Gate.astro";
+
+const niveles = [
+  { nivel: "Actividad alta", presencial: "2 horas de lunes a viernes", horas: "40 h", remota: "Lun–Vie · 09:00–19:00", total: "2.400 € / mes" },
+  { nivel: "Actividad media", presencial: "2 horas · 3 días a la semana", horas: "24 h", remota: "Lun–Vie · 09:00–19:00", total: "1.680 € / mes" },
+  { nivel: "Actividad baja", presencial: "3 horas · 1 día a la semana", horas: "12 h", remota: "Lun–Vie · 09:00–19:00", total: "960 € / mes" },
+];
+const extras = [
+  { servicio: "Atención telefónica · fin de semana", desc: "Atención telefónica durante el fin de semana ante cualquier incidencia o urgencia", horario: "Sáb–Dom · 09:00–21:00", total: "650 € / mes" },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Costes de operación — Biubay · Messer Living</title>
+    <meta name="description" content="Tabla de costes de operación · Biubay Residential Experience by Messer Living" />
+    <link rel="preload" href="/fonts/PPEditorialOld-Light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="co-body">
+    <Gate />
+    <main class="co">
+      <header class="co-head">
+        <a class="co-back" href="/#s-costes">← Volver a la propuesta</a>
+        <button class="co-dl" type="button" id="coDownload">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>
+          Descargar PDF
+        </button>
+      </header>
+
+      <div class="co-title">
+        <span class="eyebrow">Modelo económico · Operación</span>
+        <h1 class="h-mid">Costes de <em>operación</em></h1>
+        <p class="body co-sub">Fee de gestión mensual de la comunidad según el nivel de actividad del edificio. Todos los importes se indican + IVA.</p>
+      </div>
+
+      <section class="co-tablewrap">
+        <h2 class="co-caption">Servicio base</h2>
+        <table class="co-table">
+          <thead>
+            <tr><th>Nivel</th><th>Presencial en el edificio</th><th>Horas / mes</th><th>Atención remota (telefónica)</th><th class="co-num">Total mensual comunidad</th></tr>
+          </thead>
+          <tbody>
+            {niveles.map((n) => (
+              <tr>
+                <td class="co-lvl">{n.nivel}</td>
+                <td>{n.presencial}</td>
+                <td>{n.horas}</td>
+                <td>{n.remota}</td>
+                <td class="co-num"><strong>{n.total}</strong> <span class="co-iva">+ IVA</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="co-tablewrap">
+        <h2 class="co-caption">Extras</h2>
+        <table class="co-table">
+          <thead>
+            <tr><th>Servicio</th><th>Descripción</th><th>Horario</th><th class="co-num">Total mensual comunidad</th></tr>
+          </thead>
+          <tbody>
+            {extras.map((e) => (
+              <tr>
+                <td class="co-lvl">{e.servicio}</td>
+                <td>{e.desc}</td>
+                <td>{e.horario}</td>
+                <td class="co-num"><strong>{e.total}</strong> <span class="co-iva">+ IVA</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <p class="co-note">* Durante los primeros 3 meses de onboarding de la comunidad es obligatorio el nivel de actividad alta.</p>
+
+      <footer class="co-foot">
+        <img src="/assets/messer-black.svg" alt="Messer" width="22" height="22" />
+        <span>Biubay · Residential Experience by Messer Living</span>
+      </footer>
+    </main>
+
+    <script>
+      document.getElementById("coDownload")?.addEventListener("click", () => window.print());
+    </script>
+
+    <style>
+      .co-body { background: #f4f2ef; }
+      .co {
+        max-width: 60rem; margin: 0 auto;
+        padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+      }
+      .co-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+      .co-back { font-family: var(--font-sans); font-size: 0.85rem; color: var(--color-ink-60); text-decoration: none; transition: color .25s; }
+      .co-back:hover { color: var(--color-ink); }
+      .co-dl {
+        display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+        background: var(--color-ink); color: var(--color-paper); border: 0;
+        border-radius: 999px; padding: 0.7rem 1.2rem;
+        font-family: var(--font-sans); font-size: 0.85rem;
+        transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .3s;
+      }
+      .co-dl:hover { transform: translateY(-2px); opacity: .9; }
+      .co-title { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+      .co-title .h-mid { margin: 0.6rem 0 0; }
+      .co-sub { color: var(--muted); margin-top: 1rem; max-width: 60ch; }
+      .co-tablewrap { margin-top: clamp(2rem, 4vw, 3rem); overflow-x: auto; }
+      .co-caption { font-family: var(--font-sans); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 0 0 0.9rem; }
+      .co-table { width: 100%; border-collapse: collapse; min-width: 40rem; }
+      .co-table th {
+        text-align: left; font-family: var(--font-sans); font-weight: 500;
+        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--color-ink-60); padding: 0 1rem 0.85rem; border-bottom: 1px solid var(--color-ink);
+        vertical-align: bottom;
+      }
+      .co-table td { padding: 1.1rem 1rem; border-bottom: 1px solid var(--color-ink-10); font-size: 0.92rem; vertical-align: top; color: var(--color-ink-60); }
+      .co-table .co-lvl { font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: -0.015em; color: var(--color-ink); }
+      .co-num { text-align: right; white-space: nowrap; }
+      .co-table .co-num strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.35rem; color: var(--color-ink); letter-spacing: -0.02em; }
+      .co-iva { display: block; font-family: var(--font-sans); font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+      .co-note { margin-top: clamp(2rem, 4vw, 3rem); font-size: 0.8rem; color: var(--muted); }
+      .co-foot { display: flex; align-items: center; gap: 0.75rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--color-ink-10); font-family: var(--font-sans); font-size: 0.78rem; color: var(--muted); }
+
+      @media print {
+        .co-body { background: #fff; }
+        .co-back, .co-dl { display: none !important; }
+        .co { padding: 0; max-width: 100%; }
+        .co-tablewrap { overflow: visible; }
+        .co-table { min-width: 0; }
+        @page { margin: 1.5cm; }
+      }
+    </style>
+  </body>
+</html>

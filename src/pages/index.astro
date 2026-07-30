@@ -1,0 +1,624 @@
+---
+import Base from "@/layouts/Base.astro";
+import Section from "@/components/Section.astro";
+import ImageFrame from "@/components/ImageFrame.astro";
+
+const img = (n: string) => `/assets/img/${n}`;
+---
+
+<Base title="Biubay — Residential Experience by Messer Living" brand="MESSER" introSub="Residential Experience">
+
+  <!-- 01 · PORTADA — reveal por scroll: "De una idea" → "A una realidad" -->
+  <section id="hero-scroll" class="hero-scroll" data-ix="Portada">
+    <div class="hero" id="hero">
+      <!-- Estado IDEA: boceto + texto negro -->
+      <div class="hero__bg">
+        <img class="hero__layer-img" src={img("hero_idea.png")} alt="Biubay — el proyecto como idea" fetchpriority="high" />
+        <div class="hero__text hero__text--old">
+          <h1 class="display">De una idea</h1>
+        </div>
+      </div>
+      <!-- PEEK: linterna que revela la realidad (1er frame) por donde pasa el ratón -->
+      <div class="hero__peek" id="heroPeek" aria-hidden="true">
+        <video class="hero__layer-img" src="/assets/video/hero-realidad.mp4" muted playsinline preload="auto" tabindex="-1"></video>
+      </div>
+      <!-- Estado REALIDAD: foto real + texto blanco (se revela con el scroll) -->
+      <div class="hero__reveal" id="heroReveal">
+        <video class="hero__layer-img" id="heroVideo" src="/assets/video/hero-realidad.mp4" muted playsinline preload="auto" aria-label="Biubay — el proyecto construido"></video>
+        <div class="hero__text hero__text--new">
+          <h1 class="display">A una realidad</h1>
+        </div>
+      </div>
+      <span class="hero-cue eyebrow">Scroll ↓</span>
+    </div>
+  </section>
+
+  <!-- 02 · EL PLANTEAMIENTO — timeline fijado a pantalla, activa con scroll -->
+  <section id="s-problema" class="plan-scroll" data-ix="El planteamiento">
+    <div class="plan-sticky">
+      <div class="wrap">
+        <h2 class="h-lead" data-split>Un proyecto premium necesita una <em>operación</em> a su altura.</h2>
+        <div class="plan-tl rv" id="planTimeline" style="--active:0">
+          <div class="plan-tl__track">
+        <div class="plan-tl__progress"></div>
+        <button class="plan-node is-active" type="button" data-i="0">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="n">01</span>
+          <h3>La promesa de venta</h3>
+        </button>
+        <button class="plan-node" type="button" data-i="1">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="n">02</span>
+          <h3>La brecha operativa</h3>
+        </button>
+        <button class="plan-node" type="button" data-i="2">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="n">03</span>
+          <h3>El activo que se protege</h3>
+        </button>
+      </div>
+      <div class="plan-detail">
+        <div class="plan-panel is-active" data-i="0"><p>Los compradores adquieren un estilo de vida: spa, golf simulator, concierge, club lounge. <span class="nowrap">La expectativa es <em>altísima.</em></span></p></div>
+        <div class="plan-panel" data-i="1"><p>Sin un operador especializado, los amenities infrautilizados se convierten en <em>centros de coste</em>, no de valor.</p></div>
+        <div class="plan-panel" data-i="2"><p>Un edificio bien operado retiene su valor, fideliza propietarios y genera referencias.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · QUIÉNES SOMOS · texto velado sobre imagen -->
+  <section id="s-manifiesto1" data-ix="Quiénes somos" class="overlay-band theme-dark">
+    <img class="overlay-band__bg" src={img("manifiesto.png")} alt="Manos redactando un plan estratégico sobre una mesa de madera" loading="lazy" decoding="async" />
+    <div class="overlay-band__veil" aria-hidden="true"></div>
+    <div class="wrap overlay-band__content">
+      <div class="eyebrow rv">Por eso, desde Messer</div>
+      <h2 class="h-lead loose" data-split style="max-width:22ch;margin-top:1.5rem">Definimos, creamos y gestionamos marcas desde el posicionamiento estratégico hasta la <em>experiencia residencial.</em></h2>
+    </div>
+  </section>
+
+  <!-- 04 · MODELO INTEGRADO (servicios numerados a gran escala) -->
+  <Section id="s-modelo" ix="El modelo integrado">
+    <h2 class="h-mid rv">Un modelo integrado para crear, diseñar<br />y <em>operar</em> marcas residenciales.</h2>
+    <div class="integrated">
+      <article class="int-block rv">
+        <div class="int-txt">
+          <span class="int-num">01</span>
+          <h3 class="h-mid">Brand &amp; <em>Marketing</em></h3>
+          <p>Construimos la identidad y el posicionamiento del residencial como producto de alto valor.</p>
+        </div>
+        <div class="int-cards">
+          <div class="int-card c1"><img src={img("bm_odonnell.webp")} alt="Branding O'Donnell" loading="lazy" /></div>
+          <div class="int-card c2"><img src={img("bm_sc5.png")} alt="Branding Santa Catalina 5" loading="lazy" /></div>
+          <div class="int-card c3"><img src={img("bm_mesa.png")} alt="Sistema de marca" loading="lazy" /></div>
+        </div>
+      </article>
+
+      <article class="int-block rv">
+        <div class="int-txt">
+          <span class="int-num">02</span>
+          <h3 class="h-mid">Residential Experience <em>Design</em></h3>
+          <p>Diseñamos la experiencia del propietario desde el primer contacto hasta la vida cotidiana en el edificio.</p>
+        </div>
+        <div class="int-cards">
+          <div class="int-card c1"><img src={img("am_lounge.jpg")} alt="Club lounge" loading="lazy" /></div>
+          <div class="int-card c2"><img src={img("cat_concierge.png")} alt="Concierge & lifestyle" loading="lazy" /></div>
+          <div class="int-card c3"><img src={img("am_spa.jpg")} alt="Spa" loading="lazy" /></div>
+        </div>
+      </article>
+
+      <article class="int-block rv">
+        <div class="int-txt">
+          <span class="int-num">03</span>
+          <h3 class="h-mid">Services &amp; <em>Management</em></h3>
+          <p>Operamos edificios premium: Residential Manager, tecnología y alianzas de servicio.</p>
+        </div>
+        <div class="int-cards">
+          <div class="int-card c1"><img src={img("app.png")} alt="App de gestión" loading="lazy" /></div>
+          <div class="int-card c2"><img src={img("cat_hogar.png")} alt="Servicios de hogar" loading="lazy" /></div>
+          <div class="int-card c3"><img src={img("am_gym.jpg")} alt="Fitness" loading="lazy" /></div>
+        </div>
+      </article>
+    </div>
+  </Section>
+
+  <!-- 04b · EN CIFRAS (Manifesto / números gigantes) -->
+  <!-- 04+05 · EN CIFRAS + LA DIVISIÓN RESIDENCIAL · sobre imagen velada en negro -->
+  <section id="s-cifras" data-ix="Messer Living" class="cifras-band theme-dark">
+    <img class="cifras-band__bg" src={img("cifras.jpg")} alt="Espacio de lectura frente al patio de agua de una Branded Residence" loading="lazy" decoding="async" />
+    <div class="cifras-band__veil" aria-hidden="true"></div>
+    <div class="wrap cifras-band__inner">
+      <div class="split">
+        <div>
+          <h2 class="h-mid rv d1">Messer <em>Living</em></h2>
+          <p class="lead rv d2" style="margin-top:1.5rem">La división especializada en el diseño y operación de la experiencia residencial. Diseñamos la experiencia que convierte el edificio en tu propia Branded Residence.</p>
+        </div>
+        <div class="flist">
+          <div class="f rv d1"><span class="fn">01</span><div><div class="ft">Residential Experience Design</div><p class="body" style="margin-top:.4rem;font-size:.875rem">Consultoría: Definición de amenities, diseño de servicios, alianzas, Owners Club y modelo operativo.</p></div></div>
+          <div class="f rv d2"><span class="fn">02</span><div><div class="ft">Residential Services &amp; Management</div><p class="body" style="margin-top:.4rem;font-size:.875rem">Operación · Gestión integral, servicios al residente, gestión del Owners Club.</p></div></div>
+        </div>
+      </div>
+      <div class="cifras-band__figures">
+        <div class="eyebrow rv">La experiencia, en cifras</div>
+        <div class="stats s3">
+          <div class="stat rv d1"><span class="n" data-count="3" data-suffix="">0</span><div class="l eyebrow">Edificios residenciales ya en operación</div></div>
+          <div class="stat rv d2"><span class="n" data-count="360" data-suffix="°">0°</span><div class="l eyebrow">Consultoría integral, del papel a la experiencia</div></div>
+          <div class="stat rv d3"><span class="n" data-count="18" data-suffix="">0</span><div class="l eyebrow">Marcas de referencia en nuestro portfolio</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · PROPUESTA DE VALOR -->
+  <Section id="s-valor" ix="Propuesta de valor">
+    <h2 class="h-mid rv">Nuestra propuesta de <em>valor</em></h2>
+    <div class="axes rv d1" id="axesDiagram">
+      <div class="axes__viz" data-draw>
+        <figure>
+          <svg viewBox="0 0 400 400" role="img" aria-label="Tres ejes de la propuesta de valor de Messer">
+            <line class="spoke s0" x1="200" y1="200" x2="200" y2="64" />
+            <line class="spoke s1" x1="200" y1="200" x2="96" y2="300" />
+            <line class="spoke s2" x1="200" y1="200" x2="304" y2="300" />
+            <g class="node n0"><circle class="node-c" cx="200" cy="64" r="34" /><text x="200" y="70" text-anchor="middle">01</text></g>
+            <g class="node n1"><circle class="node-c" cx="96" cy="300" r="34" /><text x="96" y="306" text-anchor="middle">02</text></g>
+            <g class="node n2"><circle class="node-c" cx="304" cy="300" r="34" /><text x="304" y="306" text-anchor="middle">03</text></g>
+            <circle class="core" cx="200" cy="200" r="58" />
+            <text class="core-lbl" x="200" y="196" text-anchor="middle">Reputación</text>
+            <text class="core-lbl" x="200" y="220" text-anchor="middle">y valor</text>
+          </svg>
+          <figcaption class="axes__cap">Tres ejes que convergen en un mismo fin:<br /><span class="nowrap">proteger la reputación y el valor del promotor.</span></figcaption>
+        </figure>
+      </div>
+      <div class="axes__list">
+        <div class="axis-item" data-i="0">
+          <span class="ax-n">01</span>
+          <div><h3>Origen</h3><p>Venimos del lujo residencial. Conocemos el producto, al comprador y las expectativas que hay que cumplir.</p></div>
+        </div>
+        <div class="axis-item" data-i="1">
+          <span class="ax-n">02</span>
+          <div><h3>Criterio</h3><p>Diseñamos antes de operar. Entendemos el edificio y definimos su modelo operativo específico antes de gestionarlo.</p></div>
+        </div>
+        <div class="axis-item" data-i="2">
+          <span class="ax-n">03</span>
+          <div><h3>Capacidad</h3><p>Tenemos el equipo y la herramienta. El Residential Manager, la plataforma y el modelo de servicios ya operan en otros edificios: no son una promesa.</p></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 07 · LA DIFERENCIA — sección fijada: barre punto por punto y luego continúa -->
+  <section id="s-comparativa" class="diff-scroll theme-dark" data-ix="La diferencia">
+    <div class="diff-sticky">
+      <img class="diff-bg" src={img("diferencia.webp")} alt="" aria-hidden="true" />
+      <div class="diff-veil" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="h-mid">La diferencia entre un edificio tradicional<br />y una <em>forma de vivir</em> extraordinaria.</h2>
+        <div class="compare">
+      <div class="row head rv">
+        <div class="a"><span class="pill-trad"><span class="up">Modelo tradicional</span> · sin operador especializado</span></div>
+        <div class="b">
+          <span class="verified">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            Residential Experience <em>by Messer Living</em>
+          </span>
+        </div>
+      </div>
+      <div class="row cmp"><div class="a"><span class="strike">Un edificio con gestión básica</span></div><div class="b">Un ecosistema diseñado para el estilo de vida del residente</div></div>
+      <div class="row cmp"><div class="a"><span class="strike">Amenities infrautilizados, sin programación</span></div><div class="b">Amenities programados, activados y con identidad propia</div></div>
+      <div class="row cmp"><div class="a"><span class="strike">Gestión de incidencias reactiva y sin protocolo</span></div><div class="b">Protocolo de gestión con Residential Manager dedicado</div></div>
+      <div class="row cmp"><div class="a"><span class="strike">Proveedores coordinados por el residente</span></div><div class="b">Todo coordinado por su Residential Manager</div></div>
+      <div class="row cmp"><div class="a"><span class="strike">Sin servicios adicionales</span></div><div class="b">Servicios anticipados y bajo demanda</div></div>
+      <div class="row cmp"><div class="a"><span class="strike">Un edificio vacacional en Estepona</span></div><div class="b">Una forma de vivir en Estepona</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · LO QUE VEMOS -->
+  <Section id="s-proyecto" ix="Lo que vemos">
+    <div class="split wide-r">
+      <div>
+        <h2 class="h-mid rv">Lo que vemos cuando miramos <em>Biubay.</em></h2>
+        <div class="ficha rv d1">
+          <div class="cell"><div class="k">Programa</div><div class="v">10 unidades<br />3 y 4 dorm.</div></div>
+          <div class="cell"><div class="k">Ubicación</div><div class="v">El Roquedo, Estepona</div></div>
+          <div class="cell"><div class="k">Entrega</div><div class="v">2028</div></div>
+        </div>
+        <p class="body rv d2" style="margin-top:2rem">Diez propietarios, todos con expectativas de alto nivel. Un edificio con amenities que necesitan ser operados, no simplemente mantenidos. Y un perfil de comprador internacional que no admite improvisación.</p>
+        <p class="punch" data-split>Este proyecto no necesita un administrador.<br />Necesita un <em>operador.</em></p>
+      </div>
+      <figure class="imgframe rv" style="aspect-ratio:3/4">
+        <video autoplay muted loop playsinline preload="metadata" src="/assets/video/vemos.mp4" aria-label="El proyecto Biubay, en movimiento"></video>
+        <figcaption class="cap">El Roquedo, Estepona</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 09 · MODELO DE OPERACIÓN · texto velado sobre penthouse -->
+  <section id="s-manifiesto2" data-ix="El modelo de operación" class="overlay-band theme-dark">
+    <img class="overlay-band__bg" src={img("penthouse.jpg")} alt="Interior del penthouse, primera línea de mar" loading="lazy" decoding="async" />
+    <div class="overlay-band__veil" aria-hidden="true"></div>
+    <div class="wrap overlay-band__content">
+      <div class="eyebrow rv">Modelo de operación</div>
+      <h2 class="h-lead" data-split style="margin-top:1.5rem;max-width:20ch;line-height:1.18">Operar un edificio residencial premium no es <em>administrarlo.</em> Es diseñar cómo se vive en él.</h2>
+      <p class="body rv" style="margin-top:2rem;max-width:52ch">La mayoría de los modelos de gestión residencial están pensados para resolver problemas. El nuestro está pensado para que no aparezcan.</p>
+    </div>
+  </section>
+
+  <!-- 10 · LA OPERACIÓN, PASO A PASO -->
+  <Section id="s-timeline" ix="La operación, paso a paso">
+    <div class="eyebrow rv">Modelo de operación</div>
+    <h2 class="h-mid rv d1" style="margin-top:1rem">Nuestra operación empieza mucho antes<br />de que llegue el <em>primer propietario.</em></h2>
+    <div class="vtl" id="vtl">
+      <div class="vtl-line" aria-hidden="true"><i id="vtlProgress"></i></div>
+      <div class="vtl-item rv">
+        <span class="num">00</span>
+        <svg class="vtl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M13.5 3.5V8h4.5"/><path d="M9.5 12.5h6M9.5 15.5h6"/></svg>
+        <h4>Constitución y marco legal</h4><p>Acompañamiento en la selección del administrador, constitución de la comunidad y redacción de estatutos que garanticen el estándar desde el primer día.</p>
+      </div>
+      <div class="vtl-item rv">
+        <span class="num">01</span>
+        <svg class="vtl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6.5L12 3l8 3.5V20"/><path d="M4 12.5h16M12 3v17"/></svg>
+        <h4>Diseño del modelo operativo</h4><p>Definimos la capa de servicios, alianzas y experiencias. Seleccionamos y formamos al Residential Manager y configuramos la plataforma.</p>
+      </div>
+      <div class="vtl-item rv">
+        <span class="num">02</span>
+        <svg class="vtl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.5"/><path d="M11 11l7.5 7.5M16 17l2-2M18.5 14.5l1.5 1.5"/></svg>
+        <h4>Onboarding &amp; activación</h4><p>Entrega de llaves y bienvenida personalizada a cada propietario, presentación del Owners Club y activación de la plataforma.</p>
+      </div>
+      <div class="vtl-item rv">
+        <span class="num">03</span>
+        <svg class="vtl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+        <h4>Operación continua</h4><p>Gestión diaria del edificio y evolución del modelo en función de las necesidades reales de la comunidad.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 11 · TRES PILARES -->
+  <Section id="s-pilares" ix="Tres pilares">
+    <h2 class="h-mid rv">El modelo de operación en <em>Biubay</em></h2>
+    <div class="cols c3" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <div class="col rv d1">
+        <figure class="imgframe pilar-media" style="aspect-ratio:4/3"><img src={img("pilar_manager.png")} alt="Residential Manager" loading="lazy" /></figure>
+        <span class="num">1</span><h3>Residential Manager</h3><div class="k-line">Su persona de contacto en el edificio</div><p>Coordina y supervisa la operación integral del edificio bajo estándares hoteleros.</p>
+      </div>
+      <div class="col rv d2">
+        <figure class="imgframe pilar-media" style="aspect-ratio:4/3"><img src={img("pilar_app.png")} alt="Building Management App" loading="lazy" /></figure>
+        <span class="num">2</span><h3>Building Management App</h3><div class="k-line">Una experiencia conectada y eficiente</div><p>Reservas, accesos, comunicación directa con el Residential Manager y gestión de servicios, en una sola plataforma.</p>
+      </div>
+      <div class="col rv d3">
+        <figure class="imgframe pilar-media" style="aspect-ratio:4/3"><img src={img("cat_familia.png")} alt="Residential Services" loading="lazy" /></figure>
+        <span class="num">3</span><h3>Residential Services</h3><div class="k-line">Las alianzas que elevan el día a día</div><p>Una capa integrada de servicios integrales y a la carta, diseñada para el perfil del proyecto.</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 12 · RESIDENTIAL MANAGER — sección fijada, la infografía se construye con el scroll -->
+  <section id="s-rm" class="rm-scroll" data-ix="El Residential Manager">
+    <div class="rm-sticky">
+      <div class="rm-wrap">
+      <div class="rm-head">
+        <div class="eyebrow">Un único punto de contacto</div>
+        <h2 class="h-mid" style="margin-top:.6rem">El <em>Residential Manager</em></h2>
+        <p class="body" style="margin-top:1rem">Es la figura que hace que el edificio funcione de forma invisible para el propietario: el punto único de contacto que conoce a cada propietario, anticipa problemas y coordina el día a día del edificio.</p>
+      </div>
+      <div class="rm-diagram" id="rmDiagram">
+        <svg viewBox="0 0 440 440" role="img" aria-label="Funciones del Residential Manager">
+          <g class="rm-svc" data-i="0">
+            <circle class="ring" cx="220" cy="130" r="86" pathLength="1" />
+            <text class="dl" x="220" y="106" text-anchor="middle">Contacto propietarios</text>
+          </g>
+          <g class="rm-svc" data-i="1">
+            <circle class="ring" cx="310" cy="200" r="86" pathLength="1" />
+            <text class="dl" x="332" y="180" text-anchor="middle"><tspan x="332" dy="0">Supervisión</tspan><tspan x="332" dy="15">de servicios</tspan></text>
+          </g>
+          <g class="rm-svc" data-i="2">
+            <circle class="ring" cx="290" cy="310" r="86" pathLength="1" />
+            <text class="dl" x="310" y="330" text-anchor="middle">Proveedores</text>
+          </g>
+          <g class="rm-svc" data-i="3">
+            <circle class="ring" cx="150" cy="310" r="86" pathLength="1" />
+            <text class="dl" x="150" y="330" text-anchor="middle">Incidencias</text>
+          </g>
+          <g class="rm-svc" data-i="4">
+            <circle class="ring" cx="130" cy="200" r="86" pathLength="1" />
+            <text class="dl" x="112" y="186" text-anchor="middle">Amenities</text>
+          </g>
+          <circle class="center-mask" cx="220" cy="220" r="66" />
+          <text class="rm-core-lbl" x="220" y="215" text-anchor="middle">Residential</text>
+          <text class="rm-core-lbl" x="220" y="240" text-anchor="middle">Manager</text>
+        </svg>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · LA PLATAFORMA — mismo fondo que el embed, integrado con el scroll de la página -->
+  <Section id="s-plataforma" ix="La plataforma" class="plat-bg">
+    <h2 class="h-mid rv">La plataforma de <em>gestión</em></h2>
+    <p class="lead rv d1" style="margin-top:1.5rem">Los propietarios tendrán acceso a una plataforma digital propia que centraliza toda su relación con el edificio.</p>
+  </Section>
+  <!-- Pantalla bloqueada full-screen: conduce el scroll interno del embed (mismas animaciones que guia.se42.app) -->
+  <div class="plat-pin plat-bg" id="platPin">
+    <div class="plat-sticky">
+      <iframe id="platEmbed" src="/embeds/se42-funciones.html" title="Funciones de la plataforma de gestión" loading="lazy" scrolling="no"></iframe>
+    </div>
+  </div>
+
+  <!-- 14 · PRIVÉ · OWNERS CLUB -->
+  <section id="s-prive" data-ix="Privé · Owners Club" class="overlay-band theme-dark">
+    <img class="overlay-band__bg" src={img("prive.png")} alt="Servicio en el club residencial Biubay Privé" loading="lazy" decoding="async" />
+    <div class="overlay-band__veil" aria-hidden="true"></div>
+    <div class="wrap overlay-band__content">
+      <div class="eyebrow rv">El club residencial</div>
+      <h2 class="h-lead rv d1" style="margin-top:1rem">Biubay <em>Privé</em></h2>
+      <p class="lead rv d2" style="margin-top:1.5rem">El club que activa la forma de vivir del residente. Acceso, servicio y comunidad para quienes viven aquí.</p>
+      <div class="cols c3" style="margin-top:clamp(2.5rem,5vw,3.5rem);background:var(--color-paper-20)">
+        <div class="col rv d1"><h3>Acceso</h3><p>Uso prioritario de todos los amenities con reserva integrada desde la app.</p></div>
+        <div class="col rv d2"><h3>Servicio</h3><p>Concierge dedicado, servicios a la carta y atención del Residential Manager.</p></div>
+        <div class="col rv d3"><h3>Comunidad</h3><p>Eventos exclusivos, networking privado y experiencias curadas para los residentes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · CATÁLOGO DE SERVICIOS -->
+  <Section id="s-catalogo" ix="Catálogo de servicios">
+    <h2 class="h-mid rv">Más allá del edificio.<br />Un estilo de vida <em>operado.</em></h2>
+    <div class="cat-cards">
+      <article class="cat-card rv d1">
+        <ImageFrame src={img("cat_concierge.png")} alt="Concierge &amp; Lifestyle" ratio="4/3" />
+        <span class="sn">01</span>
+        <h3>Concierge &amp; Lifestyle</h3>
+        <p>Traslados y transfer aeropuerto · Reservas de restaurantes · Gestión de recados · Chófer, yate y helicóptero a solicitud.</p>
+      </article>
+      <article class="cat-card rv d2">
+        <ImageFrame src={img("cat_hogar.png")} alt="Hogar &amp; Mantenimiento" ratio="4/3" />
+        <span class="sn">02</span>
+        <h3>Hogar &amp; Mantenimiento</h3>
+        <p>Limpieza recurrente · Lavandería y tintorería · Handyman y pequeñas reparaciones · Reformas y decoración.</p>
+      </article>
+      <article class="cat-card rv d3">
+        <ImageFrame src={img("cat_wellness.png")} alt="Wellness &amp; Fitness" ratio="4/3" />
+        <span class="sn">03</span>
+        <h3>Wellness &amp; Fitness</h3>
+        <p>Personal trainer en el gym · Nutricionista · Masajes y tratamientos in-home · Beauty services.</p>
+      </article>
+      <article class="cat-card rv d4">
+        <ImageFrame src={img("cat_familia.jpg")} alt="Familia &amp; Confort · chef privado" ratio="4/3" />
+        <span class="sn">04</span>
+        <h3>Familia &amp; Confort</h3>
+        <p>Canguro y actividades para niños · Pet sitting · Personal shopper · Chef privado y catering en el lounge.</p>
+      </article>
+    </div>
+  </Section>
+
+  <!-- 16a · AMENITIES — vídeo con titular que aparece al hacer scroll -->
+  <section id="s-amen-video" class="amen-scroll" data-ix="skip">
+    <div class="amen-sticky" id="amenSticky">
+      <video class="amen-video" muted playsinline preload="auto" src="/assets/video/pool.mp4" aria-hidden="true"></video>
+      <div class="amen-veil"></div>
+      <div class="amen-title wrap">
+        <div class="eyebrow">El activo físico</div>
+        <h2 class="h-lead" style="margin-top:1rem">Un programa de amenities<br />que pide ser <em>operado.</em></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16b · PROGRAMA DE AMENITIES (collage) -->
+  <Section id="s-amenities" ix="El programa de amenities" class="amen-screen">
+    <p class="body rv d2" style="max-width:70ch">Spa, piscina interior, gym, golf simulator, club lounge, cine y garaje de colección. Espacios que, sin activación, se convierten en coste. Con Messer, en experiencia.</p>
+    <div class="amen-row rv d3">
+      <figure class="imgframe"><img src={img("am_pool.jpg")} alt="Piscina infinity" loading="lazy" /><figcaption class="cap">Rooftop · piscina infinity</figcaption></figure>
+      <figure class="imgframe"><img src={img("am_spa.jpg")} alt="Spa y piscina interior" loading="lazy" /><figcaption class="cap">Spa · piscina interior</figcaption></figure>
+      <figure class="imgframe"><img src={img("am_gym.jpg")} alt="Gimnasio" loading="lazy" /><figcaption class="cap">Fitness · gym</figcaption></figure>
+      <figure class="imgframe"><img src={img("am_golf.jpg")} alt="Golf simulator" loading="lazy" /><figcaption class="cap">Golf simulator</figcaption></figure>
+      <figure class="imgframe"><img src={img("am_lounge.jpg")} alt="Club lounge" loading="lazy" /><figcaption class="cap">Club lounge</figcaption></figure>
+      <figure class="imgframe"><img src={img("am_garage.jpg")} alt="Garaje de colección" loading="lazy" /><figcaption class="cap">Garaje de colección</figcaption></figure>
+    </div>
+  </Section>
+
+  <!-- 19 · FILOSOFÍA DE PRECIOS — texto se disuelve y revela el vídeo con el scroll -->
+  <section id="s-precios" class="price-scroll" data-ix="Filosofía de precios">
+    <div class="price-sticky theme-dark" id="priceSticky">
+      <video class="price-video" id="priceVideo" muted playsinline preload="auto"
+        src="/assets/video/pricing-aerial.mp4" aria-hidden="true"></video>
+      <div class="price-veil"></div>
+      <div class="price-content wrap">
+        <h2 class="h-lead" data-split>Un servicio de alto nivel no tiene por qué ser un <em>coste desorbitado.</em></h2>
+        <div class="cols c2" style="margin-top:clamp(2.5rem,5vw,4rem);background:var(--color-paper-20)">
+          <div class="col d1"><h3>Cuota de comunidad competitiva</h3><p>El nivel de servicio no se traduce en una cuota desproporcionada. Lo que pagan los propietarios está alineado con lo que perciben.</p></div>
+          <div class="col d2"><h3>Servicios a la carta</h3><p>Los servicios adicionales se pagan cuando se usan. Sin impacto directo en la cuota de comunidad. El propietario elige qué y cuándo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · RESUMEN DE COSTES -->
+  <Section id="s-costes" ix="Resumen de costes">
+    <div class="eyebrow rv">Modelo económico</div>
+    <h2 class="h-mid rv d1" style="margin-top:1rem">Resumen de <em>costes</em></h2>
+    <div class="plans">
+      <article class="plan plan--feature rv d1">
+        <div class="plan__head">
+          <span class="plan__tag">01 · Cobrada al promotor</span>
+          <h3 class="plan__name">Consultoría</h3>
+          <p class="plan__desc">La definición integral del modelo de experiencia residencial, del catálogo de servicios al presupuesto operativo.</p>
+        </div>
+        <div class="plan__body">
+          <div class="plan__price">
+            <span class="plan__amount">24.650€ <small>+ IVA</small></span>
+            <span class="plan__per">Pago único</span>
+          </div>
+          <ul class="plan__list">
+            <li>Definición del catálogo de servicios por categoría</li>
+            <li>Dossier comercial con servicios y marcas operadoras</li>
+            <li>Diseño del modelo operativo integral y OPEX</li>
+          </ul>
+          <p class="plan__foot">Documento detallado adjunto</p>
+        </div>
+      </article>
+      <article class="plan rv d2">
+        <div class="plan__head">
+          <span class="plan__tag">02 · Cobrado a la comunidad</span>
+          <h3 class="plan__name">Operación</h3>
+          <p class="plan__desc">La gestión continua del edificio y de la experiencia del residente, mes a mes.</p>
+        </div>
+        <div class="plan__body">
+          <div class="plan__price">
+            <span class="plan__amount plan__amount--sm">Según necesidades</span>
+            <span class="plan__per">Fee de gestión · mensual</span>
+          </div>
+          <ul class="plan__list">
+            <li>Residential Manager dedicado</li>
+            <li>App de gestión residencial</li>
+            <li>Gestión de servicios a la carta</li>
+          </ul>
+          <a class="plan__cta" href="/costes-operacion">
+            <span>Tabla de costes de operación</span>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l6 5-6 5"/></svg>
+          </a>
+          <p class="plan__foot">Ajustado a la comunidad</p>
+        </div>
+      </article>
+    </div>
+  </Section>
+
+  <!-- 22 · PRÓXIMOS PASOS · roadmap interactivo con barra de duración proporcional -->
+  <Section id="s-pasos" ix="Próximos pasos">
+    <div class="pasos-head">
+      <div>
+        <div class="eyebrow rv">Cómo empezamos</div>
+        <h2 class="h-mid rv d1" style="margin-top:1rem">Próximos <em>pasos</em></h2>
+      </div>
+      <div class="pasos-meta rv d2"><span class="n">9</span><span class="l">semanas<br />4 fases</span></div>
+    </div>
+    <div class="roadmap rv d2" id="roadmap">
+      <div class="roadmap__bar" role="tablist" aria-label="Fases del proyecto">
+        <button class="roadmap__seg is-active" type="button" data-i="0" style="--w:1;--d:0"><span>Fase 1</span><em>1 sem</em></button>
+        <button class="roadmap__seg" type="button" data-i="1" style="--w:2;--d:1"><span>Fase 2</span><em>2 sem</em></button>
+        <button class="roadmap__seg" type="button" data-i="2" style="--w:4;--d:2"><span>Fase 3</span><em>4 sem</em></button>
+        <button class="roadmap__seg" type="button" data-i="3" style="--w:2;--d:3"><span>Fase 4</span><em>2 sem</em></button>
+      </div>
+      <div class="roadmap__cards">
+        <article class="rcard is-active" data-i="0">
+          <div class="rcard__top"><span class="rcard__n">1</span><span class="rcard__dur">1 semana</span></div>
+          <h4>Análisis estratégico del proyecto y usuario</h4>
+          <ul><li>Análisis detallado del proyecto actual</li><li>Análisis del usuario final</li><li>Roadmap de servicios según tipología</li></ul>
+        </article>
+        <article class="rcard" data-i="1">
+          <div class="rcard__top"><span class="rcard__n">2</span><span class="rcard__dur">2 semanas</span></div>
+          <h4>Definición de servicios y operadores estratégicos</h4>
+          <ul><li>Desarrollo conceptual de servicios</li><li>Propuesta de servicios integrales</li><li>Diseño del blueprint operativo</li></ul>
+        </article>
+        <article class="rcard" data-i="2">
+          <div class="rcard__top"><span class="rcard__n">3</span><span class="rcard__dur">4 semanas</span></div>
+          <h4>Selección y negociación con operadores</h4>
+          <ul><li>Shortlist cualificado por área</li><li>RFP y evaluación comparativa</li><li>Negociación y estructuración de acuerdos</li></ul>
+        </article>
+        <article class="rcard" data-i="3">
+          <div class="rcard__top"><span class="rcard__n">4</span><span class="rcard__dur">2 semanas</span></div>
+          <h4>Diseño del modelo operativo integral y OPEX</h4>
+          <ul><li>Diseño del ecosistema operativo</li><li>Operational Playbook</li><li>Presupuesto operativo (OPEX)</li></ul>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 18 · CLIENTES -->
+  <Section id="s-clientes" ix="Clientes" theme="dark">
+    <h2 class="h-mid rv">Algunos de nuestros <em>clientes</em></h2>
+    <div class="logo-wall rv d1">
+      {[
+        ["mandarin-oriental","Mandarin Oriental"],["rosewood","Rosewood"],["four-seasons","Four Seasons"],["banyan-tree","Banyan Tree"],["marriott","Marriott"],["amoreiras","Hotel das Amoreiras"],["dehesa-espadanal","Dehesa Espadañal"],["playa-hemingway","Playa Hemingway"],
+        ["pictet","Pictet"],["blasson","Blasson Property Investments"],["persepolis","Persepolis"],["mabel-capital","Mabel Capital"],["grupo-lar","Grupo Lar"],["arima","Árima"],["ard","ARD Investment & Development"],["wynrock","Wynrock"],
+        ["metrovacesa","Metrovacesa"],["bzh","BZH"],["lamar","Lamar Development"],["be-grand","Be Grand"],["veltaro","Veltaro Hospitality"],["azora","Azora"],["besant","Besant"],["rockstone","Rockstone Real Estate"],
+        ["levitt","Levitt"],["knight-frank","Knight Frank"],["cushman-wakefield","Cushman & Wakefield"],["colliers","Colliers"],["lienzo","Lienzo"],["savills","Savills"],["darya","Darya Homes"],["jll","JLL"],
+        ["fernandez-molina","Fernández Molina"],["caramba","Caramba"],["estudio-lamela","Estudio Lamela"],["fundacion-duques-soria","Fundación Duques de Soria"],["gpf","GPF"],["ardian","Ardian"],["blackrock","BlackRock"],
+      ].map(([slug, name]) => (
+        <div class="logo-cell"><img src={`/assets/logos/${slug}.png`} alt={name} title={name} loading="lazy" decoding="async" /></div>
+      ))}
+    </div>
+    <p class="body rv d2" style="margin-top:2rem">Y un portfolio de experiencia residencial que incluye O'Donnell 5, Santa Catalina 5 y Edificios Be Grand.</p>
+  </Section>
+
+  <!-- MODULAR · PORTFOLIO -->
+  <Section id="s-portfolio" ix="Portfolio">
+    <h2 class="h-mid rv">Algunos de nuestros <em>proyectos</em></h2>
+    <div class="showcase stacked">
+      <article class="showcase-item rv">
+        <div class="showcase-media"><ImageFrame src={img("pf_odonnell.jpg")} alt="O'Donnell 5" ratio="3/2" /></div>
+        <div>
+          <h3>O'Donnell 5</h3>
+          <div class="role">Consultoría integral</div>
+          <ul><li>Definición de amenities</li><li>Catálogo de servicios</li><li>Alianzas estratégicas</li><li>Diseño del modelo operativo</li></ul>
+        </div>
+      </article>
+      <article class="showcase-item rv">
+        <div class="showcase-media"><ImageFrame src={img("pf_catalina.jpg")} alt="Santa Catalina 5" ratio="3/2" /></div>
+        <div>
+          <h3>Santa Catalina 5</h3>
+          <div class="role">Consultoría integral</div>
+          <ul><li>Definición de amenities</li><li>Catálogo de servicios</li><li>Alianzas estratégicas</li><li>Diseño del modelo operativo</li></ul>
+        </div>
+      </article>
+      <article class="showcase-item rv">
+        <div class="showcase-media"><ImageFrame src={img("pf_begrand.jpg")} alt="Edificios Be Grand" ratio="16/9" /></div>
+        <div>
+          <h3>Edificios Be Grand</h3>
+          <div class="role">Servicio de experiencia residencial</div>
+          <ul><li>Gestión integral del edificio</li><li>Residential Manager</li><li>App de gestión residencial</li></ul>
+        </div>
+      </article>
+
+      <!-- CASO NACARÉ · dentro del mismo contenedor "stacked": se superpone a Edificios Be Grand igual que las tarjetas anteriores entre sí -->
+      <div id="s-caso" data-ix="Caso de éxito" class="case-video">
+        <video autoplay muted loop playsinline preload="metadata" src="/assets/video/nacare.mp4" aria-label="Nacaré Residences"></video>
+        <div class="case-video__grad" aria-hidden="true"></div>
+        <div class="case-video__inner">
+          <div class="case-head">
+            <div class="eyebrow">Caso de éxito</div>
+            <h2 class="h-mid">Nacaré Residences<br /><em>360° Consultancy</em></h2>
+            <p class="body">Un encargo integral: de la definición de amenities y el catálogo de servicios a las alianzas estratégicas y el diseño del modelo operativo. La marca, llevada del papel a la experiencia física del residente.</p>
+          </div>
+          <div class="case-cols">
+            <div class="case-col"><div class="case-col__media"><img src={img("nac_materials.jpg")} alt="Materiales comerciales" loading="lazy" decoding="async" /></div><h3>Materiales comerciales</h3><p>Piezas diseñadas para transmitir el ADN de la marca y facilitar una comunicación clara y coherente durante todo el proceso de venta.</p></div>
+            <div class="case-col"><div class="case-col__media"><img src={img("nac_box.jpg")} alt="Welcome box" loading="lazy" decoding="async" /></div><h3>Welcome box</h3><p>Un kit de bienvenida cuidadosamente curado que eleva la experiencia de llegada y genera un vínculo emocional inmediato con la marca.</p></div>
+            <div class="case-col"><div class="case-col__media"><img src={img("nac_partners.jpg")} alt="Activaciones con partners" loading="lazy" decoding="async" /></div><h3>Activaciones con partners</h3><p>Acciones con partners estratégicos que enriquecen la experiencia del residente y fortalecen el ecosistema de servicios del proyecto.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 23 · FOOTER -->
+  <footer id="close" data-ix="Contacto" class="footer">
+    <div class="footer__card rv">
+      <div class="footer__cols">
+        <div class="footer__col footer__col--start">
+          <span class="footer__k">Empecemos</span>
+          <a class="footer__cta" href="mailto:living@messerbranding.com">living@messerbranding.com</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__k">Empresa</span>
+          <a href="https://www.messerbranding.com/about-us" target="_blank" rel="noopener">About</a>
+          <a href="https://www.messerbranding.com/" target="_blank" rel="noopener">Messer</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__k">Servicios</span>
+          <a href="https://www.messerbranding.com/living" target="_blank" rel="noopener">Living</a>
+          <a href="https://www.messerbranding.com/projects" target="_blank" rel="noopener">Branding</a>
+        </div>
+        <div class="footer__col">
+          <span class="footer__k">Dirección</span>
+          <address>Calle Apolonio Morales, 29<br />28036 Madrid</address>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <img src="/assets/messer-white.svg" alt="Messer" width="22" height="22" />
+        <span>© 2026 Messer Living · Biubay Residential Experience</span>
+      </div>
+    </div>
+    <p class="footer__legal">Este documento y todo su contenido tienen carácter estrictamente confidencial y se facilitan únicamente para la evaluación del proyecto Biubay por parte de sus destinatarios. Queda prohibida su reproducción, distribución, publicación o reenvío, total o parcial, a terceros sin la autorización previa y por escrito de Messer.</p>
+  </footer>
+
+</Base>

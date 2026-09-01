@@ -75,9 +75,10 @@
 </style>
 
 <script>
+  import { CLIENT } from "../content/client";
   (function () {
-    const KEY = "biubay_access_ok";
-    const PASS = "LivingBiubay";
+    const KEY = `${CLIENT.id}_access_ok`;
+    const PASS = CLIENT.password;
     const gate = document.getElementById("gate");
     const form = document.getElementById("gateForm");
     const input = document.getElementById("gateInput") as HTMLInputElement | null;
